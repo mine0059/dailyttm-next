@@ -48,7 +48,10 @@ export async function resolveOrgContext(ctx: ProtectedContext,): Promise<OrgCont
   };
 }
 
-async function resolveProjectContext(ctx: OrgContext, projectId: string): Promise<ProjectContext> {
+export async function resolveProjectContext(
+  ctx: OrgContext,
+  projectId: string,
+): Promise<ProjectContext> {
   const project = await prisma.project.findFirst({
     where: {
       id: projectId,

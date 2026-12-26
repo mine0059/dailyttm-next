@@ -8,6 +8,7 @@ import { createTRPCContext } from '@trpc/tanstack-react-query';
 import { useState } from 'react';
 import { makeQueryClient } from './query-client';
 import type { AppRouter } from './routers/_app';
+import SuperJSON from 'superjson';
 
 export const { TRPCProvider, useTRPC } = createTRPCContext({ router: routerType<AppRouter>() });
 
@@ -44,13 +45,12 @@ export function TRPCReactProvider(
   //       suspend because React will throw away the client on the initial
   //       render if it suspends and there is no boundary
   const queryClient = getQueryClient();
-
   const [trpcClient] = useState(() =>
     createTRPCClient({
       router: routerType<AppRouter>(),
       links: [
         httpBatchLink({
-          // transformer: superjson, <-- if you use a data transformer
+          transformer: SuperJSON, //<-- if you use a data transformer
           url: getUrl(),
         }),
       ],

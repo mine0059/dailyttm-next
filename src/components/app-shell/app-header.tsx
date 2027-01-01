@@ -1,6 +1,7 @@
 'use client';
 
 import React, { Fragment } from 'react';
+import Link from 'next/link';
 import { SidebarTrigger } from '../ui/sidebar';
 import { Separator } from '../ui/separator';
 import {
@@ -37,8 +38,8 @@ export const AppHeader = ({
                   {isLast || !crumb.href ? (
                     <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
                   ) : (
-                    <BreadcrumbLink href={crumb.href} className="hidden truncate sm:block">
-                      {crumb.label}
+                    <BreadcrumbLink asChild className="hidden truncate sm:block">
+                      <Link href={crumb.href}>{crumb.label}</Link>
                     </BreadcrumbLink>
                   )}
                 </BreadcrumbItem>

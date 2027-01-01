@@ -35,7 +35,7 @@ async function ProjectDetailsContent({ params, searchParams }: PageProps) {
   // the first paint is the real data rather than a skeleton.
 
   const viewState = await loadTaskViewState(searchParams);
-  // prefetch(trpc.workflow.list.queryOptions({ projectId }));
+  prefetch(trpc.workflow.list.queryOptions({ projectId }));
   if (viewState.view === 'board') {
     prefetch(trpc.task.list.queryOptions(boardViewInput(projectId, viewState)));
   } else {
@@ -69,7 +69,7 @@ async function ProjectDetailsContent({ params, searchParams }: PageProps) {
         }
       />
 
-      <div className="flex items-center gap-3 border-b px-4 py-4 md:px-6">
+      <div className="flex shrink-0 items-center gap-3 border-b px-4 py-4 md:px-6">
         <ProjectGlyph color={project.color} icon={project.icon} size="lg" />
 
         <div className="min-w-0">
@@ -95,7 +95,7 @@ const ProjectDetailsPage = ({ params, searchParams }: PageProps) => {
   return (
     <Suspense
       fallback={
-        <div className="flex items-center gap-3 border-b px-4 py-4 md:px-6">
+        <div className="flex shrink-0 items-center gap-3 border-b px-4 py-4 md:px-6">
           <Skeleton className="size-10 rounded-lg" />
           <div className="space-y-2">
             <Skeleton className="h-5 w-48" />

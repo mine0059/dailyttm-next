@@ -31,7 +31,9 @@ async function AppShell({
           image: session.user.image ?? null,
         }}
       />
-      <SidebarInset>{children}</SidebarInset>
+      <SidebarInset className="h-svh min-w-0 overflow-hidden">
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">{children}</div>
+      </SidebarInset>
     </SidebarProvider>
   );
 }
